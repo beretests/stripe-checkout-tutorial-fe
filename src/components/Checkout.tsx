@@ -15,7 +15,6 @@ import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import AddressForm from "./AddressForm";
 import Info from "./Info";
 import InfoMobile from "./InfoMobile";
-import Review from "./Review";
 import BeretestsIcon from "./BeretestsIcon";
 import AppTheme from "../shared-theme/AppTheme";
 import ColorModeIconDropdown from "../shared-theme/ColorModeIconDropdown";
@@ -250,7 +249,6 @@ export default function Checkout(props: {
                 <Routes>
                   <Route path="/address" element={<AddressForm />} />
                   <Route path="/payment" element={<PaymentForm />} />
-                  <Route path="/review" element={<Review />} />
                   <Route path="/complete" element={<Complete />} />
                 </Routes>
                 {location.pathname !== "/checkout/complete" && (

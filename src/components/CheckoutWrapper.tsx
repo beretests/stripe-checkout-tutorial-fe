@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { CheckoutProvider } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import Checkout from "./Checkout";
@@ -10,28 +10,20 @@ const stripePromise = loadStripe(
 );
 
 const CheckoutWrapper = () => {
-  const { email, setEmail } = useEmail();
+  const { email } = useEmail();
   const promise = useMemo(async () => {
-    const res = await fetch("http://localhost:4242/create-checkout-session", {
-      method: "POST",
-      body: JSON.stringify({ items: products, email: email }),
-      headers: { "Content-Type": "application/json" },
-    });
+    const res = await fetch(
+      `${import.meta.env.VITE_API_BASE_URL}/create-checkout-session`,
+      {
+        method: "POST",
+        body: JSON.stringify({ items: products, email: email }),
+        headers: { "Content-Type": "application/json" },
+      }
+    );
     const data = await res.json();
     console.log("Client secret:", data.clientSecret);
     return data.clientSecret;
   }, []);
-  // useEffect(() => {
-  //   fetch("http://localhost:4242/create-checkout-session", {
-  //     method: "POST",
-  //     body: JSON.stringify({ items: products }),
-  //     headers: { "Content-Type": "application/json" },
-  //   })
-  //     .then((res) => res.json())
-  //     .then((data) => {
-  //       setClientSecret(data.clientSecret);
-  //     });
-  // }, []);
   const appearance = {
     theme: "stripe" as const,
   };
@@ -41,13 +33,6 @@ const CheckoutWrapper = () => {
       stripe={stripePromise}
       options={{
         fetchClientSecret: () => promise,
-        //  fetchClientSecret: () => Promise.resolve(clientSecret),
-        // fetchClientSecret: () => {
-        //   if (clientSecret === null) {
-        //     return Promise.reject(new Error("Client secret is not available"));
-        //   }
-        //   return Promise.resolve(clientSecret);
-        // },
         elementsOptions: { appearance },
       }}
     >

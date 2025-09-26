@@ -1,4 +1,4 @@
-import React, { useEffect, useState, ReactNode } from "react";
+import { useEffect, useState, ReactNode } from "react";
 import {
   Card,
   CardContent,
@@ -44,7 +44,11 @@ const Complete = () => {
       return;
     }
 
-    fetch(`http://localhost:4242/session-status?session_id=${sessionId}`)
+    fetch(
+      `${
+        import.meta.env.VITE_API_BASE_URL
+      }/session-status?session_id=${sessionId}`
+    )
       .then((res) => res.json())
       .then((data) => {
         setLoading(false);
